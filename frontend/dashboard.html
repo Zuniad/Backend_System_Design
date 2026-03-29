@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Core | User Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        glass: 'rgba(255, 255, 255, 0.05)',
+                        glassBorder: 'rgba(255, 255, 255, 0.1)'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-950 text-white min-h-screen relative font-sans overflow-x-hidden">
+
+    <!-- Unsplash Cinematic Background Header -->
+    <div class="absolute top-0 w-full h-80 z-0 overflow-hidden opacity-30">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-gray-950 z-10"></div>
+        <!-- High tech Unsplash image -->
+        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2070" alt="Server Infrastructure" class="w-full h-full object-cover origin-top" id="hero-img">
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <main id="dashboard-view" class="w-full max-w-7xl mx-auto flex flex-col relative z-20 pt-8 pb-20 opacity-0 transform translate-y-4">
+        
+        <!-- Navbar -->
+        <header class="w-full flex justify-between items-center bg-black/50 backdrop-blur-xl border border-glassBorder rounded-2xl p-4 mb-8 shadow-2xl">
+            <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="Avatar" class="w-12 h-12 rounded-full border-2 border-blue-500/50 shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                <div>
+                    <h2 class="font-bold text-xl leading-tight" id="user-display-name">Loading...</h2>
+                    <p class="text-xs text-emerald-400 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Security Subsystem Online
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="text-right hidden sm:block">
+                    <p id="profile-email" class="font-medium text-gray-300">...</p>
+                    <div class="flex items-center gap-2 justify-end mt-0.5">
+                        <span id="role-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 uppercase tracking-wider">USER_NODE</span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 font-medium py-2 px-6 rounded-xl transition-colors">
+                    Disconnect
+                </button>
+            </div>
+        </header>
+
+        <!-- Graphic Architecture Diagram Section -->
+        <div class="w-full backdrop-blur-xl bg-glass border border-glassBorder rounded-3xl p-8 shadow-2xl relative overflow-hidden mb-8">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-blue-600/5 rounded-full mix-blend-screen filter blur-[100px] pointer-events-none"></div>
+            
+            <div class="mb-8 relative z-10 flex justify-between items-end">
+                <div>
+                    <h3 class="text-2xl font-bold text-white tracking-tight">System Map: Authentication Vector</h3>
+                    <p class="text-gray-400 mt-1">Live visualization of the Node.js distributed cluster.</p>
+                </div>
+                <button id="animate-flow-btn" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg text-sm font-semibold transition-colors shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                    Trigger Flow Trace
+                </button>
+            </div>
+
+            <!-- CSS Grid Graphical Architecture UI -->
+            <div class="relative z-10 w-full bg-black/40 border border-gray-800 rounded-2xl p-10 flex items-center justify-center min-h-[450px]">
+                
+                <div class="flex flex-col md:flex-row items-center justify-between w-full max-w-5xl gap-12 relative">
+                    
+                    <!-- SVG Connecting Lines (Absolute behind nodes) -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" style="min-height: 200px;">
+                        <!-- Client to Node -->
+                        <path id="line-1" d="M 120,100 C 250,100 200,100 450,100" stroke="rgba(59,130,246,0.3)" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+                        <!-- Node to DB/Redis -->
+                        <path id="line-2" d="M 550,100 C 700,50 800,20 850,20" stroke="rgba(16,185,129,0.3)" stroke-width="3" fill="none" class="db-line"/>
+                        <path id="line-3" d="M 550,100 C 700,150 800,180 850,180" stroke="rgba(239,68,68,0.3)" stroke-width="3" fill="none" class="redis-line"/>
+
+                        <!-- Animated Particles (GSAP controls these) -->
+                        <circle id="particle-1" cx="0" cy="0" r="4" fill="#60a5fa" class="opacity-0 filter blur-[1px] shadow-[0_0_10px_#60a5fa]" />
+                        <circle id="particle-2" cx="0" cy="0" r="4" fill="#10b981" class="opacity-0 filter blur-[1px] shadow-[0_0_10px_#10b981]" />
+                        <circle id="particle-3" cx="0" cy="0" r="4" fill="#ef4444" class="opacity-0 filter blur-[1px] shadow-[0_0_10px_#ef4444]" />
+                    </svg>
+
+                    <!-- Client Node -->
+                    <div class="arch-node z-10 flex flex-col items-center gap-3">
+                        <div class="w-24 h-24 rounded-2xl bg-gray-900 border-2 border-gray-700 flex items-center justify-center shadow-lg relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-blue-500/10 group-hover:bg-blue-500/20 transition-colors"></div>
+                            <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=100&q=80" alt="Browser" class="w-12 h-12 object-cover rounded shadow-inner">
+                        </div>
+                        <span class="text-sm font-semibold text-gray-300 bg-black/60 px-3 py-1 rounded-full backdrop-blur">Browser Client</span>
+                    </div>
+
+                    <!-- Node.js Backend Node -->
+                    <div class="arch-node z-10 flex flex-col items-center gap-3" id="node-server">
+                        <div class="w-32 h-32 rounded-[2rem] bg-gray-900 border-4 border-blue-500 flex items-center justify-center shadow-[0_0_30px_rgba(59,130,246,0.3)] relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 relative z-0"></div>
+                            <!-- Node Logo representation -->
+                            <div class="text-4xl font-black italic text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-green-500 z-10 filter drop-shadow-[0_2px_10px_rgba(16,185,129,0.5)]">
+                                Node.js
+                            </div>
+                        </div>
+                        <span class="text-sm font-semibold text-blue-300 bg-blue-900/30 border border-blue-500/30 px-3 py-1 rounded-full backdrop-blur">API Gateway</span>
+                    </div>
+
+                    <!-- Database Nodes (Stacked Right) -->
+                    <div class="flex flex-col gap-12 z-10">
+                        
+                        <!-- Postgres -->
+                        <div class="arch-node flex items-center gap-4" id="node-db">
+                            <div class="w-20 h-20 rounded-xl bg-gray-900 border-2 border-emerald-500 flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.2)]">
+                                <div class="text-xs font-bold text-emerald-400 text-center uppercase tracking-widest">Neon<br>DB</div>
+                            </div>
+                            <span class="text-xs font-medium text-emerald-300">Persistent<br>SQL Storage</span>
+                        </div>
+
+                        <!-- Redis -->
+                        <div class="arch-node flex items-center gap-4" id="node-redis">
+                            <div class="w-20 h-20 rounded-xl bg-gray-900 border-2 border-red-500 flex items-center justify-center shadow-[0_0_20px_rgba(239,68,68,0.2)]">
+                                <div class="text-xs font-bold text-red-500 text-center uppercase tracking-widest">Redis<br>Cache</div>
+                            </div>
+                            <span class="text-xs font-medium text-red-400">Rate Limits &<br>Token Blocks</span>
+                        </div>
+                        
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- GSAP & Controller -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/MotionPathPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.2/axios.min.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

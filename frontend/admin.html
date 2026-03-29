@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Core | Admin Terminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Space Grotesk', sans-serif; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #fee2e2; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-red-950 text-red-50 min-h-screen relative overflow-x-hidden">
+
+    <!-- Cinematic Background -->
+    <div class="fixed inset-0 z-0 opacity-40 mix-blend-color-burn grayscale">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover">
+    </div>
+    <div class="fixed inset-0 z-0 bg-gradient-to-br from-red-950/90 via-black/80 to-red-900/40"></div>
+
+    <main id="admin-view" class="relative z-10 w-full max-w-7xl mx-auto p-8 opacity-0">
+        
+        <header class="flex justify-between items-center bg-black/60 backdrop-blur-md border border-red-500/30 p-6 rounded-2xl mb-8 shadow-[0_0_30px_rgba(239,68,68,0.1)]">
+            <div>
+                <h1 class="text-3xl font-bold tracking-tighter text-red-400">ADMINISTRATOR // TERMINAL</h1>
+                <p class="text-red-200/60 font-mono text-sm uppercase mt-1">Clearance Level: Maximum // Root Access Granted</p>
+            </div>
+            <button id="logout-btn" class="bg-red-600 hover:bg-red-500 text-white font-bold py-2 px-6 rounded transition-colors shadow-lg">
+                Terminate Session
+            </button>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="bg-black/40 backdrop-blur-md border border-red-500/20 p-6 rounded-2xl hover:bg-black/60 transition-colors">
+                <h3 class="text-red-400 font-mono text-sm mb-2">ACTIVE SESSIONS</h3>
+                <div class="text-5xl font-bold text-white">1,492</div>
+                <div class="mt-4 h-1 w-full bg-red-950 rounded-full overflow-hidden">
+                    <div class="h-full bg-red-500 w-3/4"></div>
+                </div>
+            </div>
+
+            <div class="bg-black/40 backdrop-blur-md border border-red-500/20 p-6 rounded-2xl hover:bg-black/60 transition-colors">
+                <h3 class="text-red-400 font-mono text-sm mb-2">SYSTEM LOAD</h3>
+                <div class="text-5xl font-bold text-white">42%</div>
+                <div class="mt-4 h-1 w-full bg-red-950 rounded-full overflow-hidden">
+                    <div class="h-full bg-yellow-500 w-[42%]"></div>
+                </div>
+            </div>
+
+            <div class="bg-black/40 backdrop-blur-md border border-red-500/20 p-6 rounded-2xl hover:bg-black/60 transition-colors">
+                <h3 class="text-red-400 font-mono text-sm mb-2">NEON DB POOL</h3>
+                <div class="text-5xl font-bold text-white">8/10</div>
+                <div class="mt-4 h-1 w-full bg-red-950 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-500 w-[80%]"></div>
+                </div>
+            </div>
+
+            <!-- Fake Data Table -->
+            <div class="md:col-span-3 bg-black/60 backdrop-blur-xl border border-red-500/30 p-8 rounded-3xl mt-4 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-red-600 rounded-full mix-blend-screen filter blur-[100px] opacity-10"></div>
+                <h2 class="text-xl font-bold mb-6 text-white tracking-wide border-b border-red-500/20 pb-4">Global User Registry</h2>
+                
+                <table class="w-full text-left font-mono text-sm">
+                    <thead>
+                        <tr class="text-red-400/70 border-b border-red-900/50">
+                            <th class="pb-3 px-4">UUID</th>
+                            <th class="pb-3 px-4">EMAIL HASH</th>
+                            <th class="pb-3 px-4">ROLE</th>
+                            <th class="pb-3 px-4">STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-red-100/90 divide-y divide-red-900/30">
+                        <tr class="hover:bg-red-500/10 transition-colors cursor-pointer">
+                            <td class="py-4 px-4 font-bold text-red-400">root_01</td>
+                            <td class="py-4 px-4">admin@nexus.core</td>
+                            <td class="py-4 px-4"><span class="bg-red-500/20 text-red-400 px-2 py-1 border border-red-500/30 rounded">ADMIN</span></td>
+                            <td class="py-4 px-4 text-emerald-400">ONLINE</td>
+                        </tr>
+                        <tr class="hover:bg-red-500/10 transition-colors cursor-pointer">
+                            <td class="py-4 px-4">usr_a29b</td>
+                            <td class="py-4 px-4">data.science@aws.int</td>
+                            <td class="py-4 px-4"><span class="bg-blue-500/20 text-blue-400 px-2 py-1 border border-blue-500/30 rounded">USER</span></td>
+                            <td class="py-4 px-4 text-emerald-400">ONLINE</td>
+                        </tr>
+                        <tr class="hover:bg-red-500/10 transition-colors cursor-pointer opacity-50">
+                            <td class="py-4 px-4">usr_901c</td>
+                            <td class="py-4 px-4">test_node_33@local.net</td>
+                            <td class="py-4 px-4"><span class="bg-blue-500/20 text-blue-400 px-2 py-1 border border-blue-500/30 rounded">USER</span></td>
+                            <td class="py-4 px-4 text-gray-500">OFFLINE</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        // STRICT Route Protection
+        const userStr = localStorage.getItem('nexus_user');
+        if (!userStr) window.location.href = 'index.html';
+        const user = JSON.parse(userStr);
+        
+        // Anti-intrusion script
+        if (user.role !== 'ADMIN') {
+            document.body.innerHTML = "<div style='color:red; font-size:40px; padding:50px; text-align:center; font-family:monospace;'>ACCESS DENIED.<br>Unauthorized access attempt logged.</div>";
+            setTimeout(() => window.location.href = 'dashboard.html', 3000);
+        } else {
+            // Authorized
+            gsap.to('#admin-view', { opacity: 1, y: 0, duration: 1, ease: 'power2.out' });
+        }
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            localStorage.removeItem('nexus_user');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
